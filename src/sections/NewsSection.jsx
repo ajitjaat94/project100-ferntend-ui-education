@@ -18,24 +18,27 @@ const NewsSection = () => {
           description="Master arithmetic for NEET 2026."
           image="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cGFwZXJzfGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60"
           buttonText="View PYQs"
-          isRecommended={true}
+          isRecommended={false}
           isTrnding={false}
+          news={true}
         />
         <FeaturedCard
           title="NEET 2023 Results Declared"
           description="Explore the most recent NEET 2023."
           image="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cGFwZXJzfGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60"
           buttonText="View PYQs"
-          isRecommended={true}
+          isRecommended={false}
           isTrnding={false}
+          news={true}
         />
         <FeaturedCard
           title="NEET 2027 Registration Open"
           description="Explore the most recent NEET 2023."
           image="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cGFwZXJzfGVufDB8fDB8fHww&auto=format&fit=crop&w=800&q=60"
           buttonText="View PYQs"
-          isRecommended={true}
+          isRecommended={false}
           isTrnding={false}
+          news={true}
         />
       </div>
     </div>

@@ -26,7 +26,7 @@ const Navbar = () => {
 
 
   return (
-    <nav className="relative flex items-center justify-between px-6 py-4  md:flex  gap-0.5 bg-white/2  backdrop-blur-sm border border-white/20 rounded-2xl ">
+    <nav className="relative flex items-center justify-between px-6 py-3 md:flex  gap-0.5 bg-white/2  backdrop-blur-sm border border-white/20 rounded-2xl ">
       <Logo 
       textClassName="text-white text-lx"
       imageClassName="w-12"

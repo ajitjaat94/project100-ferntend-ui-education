@@ -8,6 +8,7 @@ import BgImageHomeMobile from "../assets/background-BG-home-mobile.webp";
 import Divider from "../components/Divider";
 import TrendingSection from "../sections/TrendingSection";
 import NewsSection from "../sections/NewsSection";
+import Footer from "../components/Footer";
 
 //------------------------------------------------------------------------------------------------------
 
@@ -39,7 +40,7 @@ const Home = () => {
       <Divider />
 
       {/* Recommendations section */}
-      <div className="relative z-10 p-4">
+      <div className="relative z-10 ">
         {/*Modile Background*/}
         <div
           className="absolute inset-0 bg-cover bg-center md:hidden"
@@ -55,6 +56,7 @@ const Home = () => {
           <RecommendationSection />
           <TrendingSection />
           <NewsSection />
+          <Footer />
         </div>
       </div>
     </section>
