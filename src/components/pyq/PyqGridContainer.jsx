@@ -1,4 +1,4 @@
-import ContentCard from "../ContentCard";
+import ContentCard from "../pyq/ContentCard";
 
 const PyqGridContainer = ({ pyqData }) => {
   return (

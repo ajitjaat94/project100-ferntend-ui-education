@@ -20,7 +20,7 @@ const Navbar = () => {
   const navLinks = [
     { label: "Home", icon: <AiOutlineHome />, href: "/" },
     { label: "PYQ Papers", icon: <AiOutlineFileText />, href: "/pyq" },
-    { label: "Exams", icon: <AiOutlineTrophy />, href: "/exams" },
+    { label: "Exam Prep", icon: <AiOutlineTrophy />, href: "/exams" },
     { label: "News", icon: <AiOutlineRead />, href: "/news" },
   ];
 

@@ -1,5 +1,5 @@
 import axios from "axios";
-import SearchFilterBar from "../SearchFilterBar";
+import SearchFilterBar from "./SearchFilterBar";
 import { useState, useEffect } from "react";
 
 const PyqSearchFilter = ({ setPyqData }) => {

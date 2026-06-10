@@ -19,14 +19,10 @@ const PyqPapers = () => {
       </div>
       {/* main section */}
       <div className="relative min-h-screen">
-        {/*Modile Background*/}
-        <div
-          className="absolute inset-0 bg-cover bg-center md:hidden"
-          style={{ backgroundImage: `url(${pyqHeroImage})` }}
-        ></div>
+       
         {/*Desktop Background */}
         <div
-          className="absolute inset-0 bg-cover bg-center hidden md:block"
+          className="absolute inset-0 bg-cover bg-center "
           style={{ backgroundImage: `url(${pyqBGImage})` }}
         ></div>
         {/*Overlay  */}

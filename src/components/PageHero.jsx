@@ -19,7 +19,7 @@ const PageHero = ({ title, subtitle, image }) => {
         {/* Hero text */}
         <div className="flex-1 flex flex-col justify-center max-w-7xl mx-auto w-full px-6 py-12 sm:py-16">
           <span className="inline-block text-xs font-semibold tracking-widest uppercase text-white/40 mb-3">
-            Edukare
+            AJITONIX
           </span>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-orange-500 leading-tight mb-4 max-w-2xl drop-shadow-lg">
             {title}
