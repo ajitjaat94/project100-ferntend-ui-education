@@ -230,7 +230,7 @@ const ExamSearchFilterBar = ({
                 <Button
                   text="Apply"
                   onClick={() => {
-                    onApply?.();
+                    onApply?.(exam, difficulty, subject);
                     setFiltersOpen(false);
                   }}
                 />
