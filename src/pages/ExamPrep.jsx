@@ -7,6 +7,7 @@ import axios from "axios";
 import { useState } from "react";
 
 const ExamPrep = () => {
+  const [sessionId, setSessionId] = useState();
   const [question, setQuestion] = useState(null);
   const token = localStorage.getItem("accessToken");
   const handleApplyFilter = async (exam, difficulty, subject) => {
@@ -30,13 +31,13 @@ const ExamPrep = () => {
           },
         },
       );
-      const sessionId = res.data.message.sessionId;
-      console.log("sessionId=", sessionId);
+      const newSessionId = res.data.message.sessionId;
+      setSessionId(res.data.message.sessionId);
 
       console.log("first", res.data);
 
       const questionRes = await axios.get(
-        `https://project100-backend-education-software.onrender.com/api/v1/question/byIndex/${sessionId}/0`,
+        `https://project100-backend-education-software.onrender.com/api/v1/question/byIndex/${newSessionId}/0`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -75,7 +76,7 @@ const ExamPrep = () => {
           {/* Filter and search section */}
           <ExamSearchFilter onApply={handleApplyFilter} />
           {/* Pyq Gried Section */}
-          <ExamGridContainer question={question} />
+          <ExamGridContainer question={question} sessionId={sessionId} />
         </div>
       </div>
     </div>

@@ -107,6 +107,7 @@ const ExamContentCard = ({
             </div>
             <div className="flex gap-2 flex-shrink-0">
               <Button text="Practice" onClick={primaryButton?.onClick} />
+
               <Button text="Exam" onClick={secondaryButton?.onClick} />
             </div>
           </div>
