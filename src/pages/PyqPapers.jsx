@@ -17,7 +17,7 @@ const PyqPapers = () => {
           image={pyqHeroImage}
         />
       </div>
-      {/* main section */}
+      {/* main section */}    
       <div className="relative min-h-screen">
        
         {/*Desktop Background */}

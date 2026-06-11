@@ -31,6 +31,12 @@ const Login = () => {
         { withCredentials: true },
       );
       console.log(response.data);
+      console.log("full Response -",response);
+      console.log("DATA-",response.data);
+      console.log("token = " , response.data.accessToken);
+      
+      
+      
       setMessage(response.data.message);
       setIsSuccess(true);
       //logic
@@ -42,6 +48,9 @@ const Login = () => {
         console.log("accessToken", localStorage.getItem("accessToken"));
       }
     } catch (error) {
+      console.log("FullERROR",error);
+      console.log("ERROR REsponse",error.response)
+      
       console.log("Backend Error", error.response?.data);
       setMessage(error.response?.data?.message);
       setError(error.response?.data?.error || []);
@@ -93,7 +102,7 @@ const Login = () => {
             </p>
           )}
 
-          <Button text="Log In" className=" bg-orange-500/80 hover:bg-orange-600 border border-orange-700/30"/>
+          <Button type="submit " text="Log In" className=" bg-orange-500/80 hover:bg-orange-600 border border-orange-700/30"/>
         </form>
       </div>
     </div>

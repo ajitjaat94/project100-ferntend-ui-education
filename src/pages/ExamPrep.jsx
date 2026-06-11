@@ -2,7 +2,7 @@ import PageHero from "../components/PageHero";
 import examHeroImage from "../assets/exam/exam-hero-image.webp";
 import ExamSearchFilter from "../components/exams/ExamSearchFilter";
 import ExamGridContainer from "../components/exams/ExamGridContainer";
-import examBgImage from "../assets/exam/exam-bg-imge.webp"
+import examBgImage from "../assets/exam/exam-bg-imge.webp";
 
 const ExamPrep = () => {
   return (
