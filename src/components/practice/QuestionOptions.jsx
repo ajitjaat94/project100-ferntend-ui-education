@@ -3,6 +3,7 @@ import ActionButtons from "./ActionButtons";
 
 const QuestionOptions = ({ options, onNext, onSkip }) => {
   const [selected, setSelected] = useState(null);
+  console.log("Options",options)
   return (
     <div className="">
       {/* Options */}
@@ -43,7 +44,7 @@ const QuestionOptions = ({ options, onNext, onSkip }) => {
                   isSelected ? "text-white/90" : "text-white/55"
                 }`}
               >
-                {opt}
+                {opt.text}
               </span>
             </button>
           );

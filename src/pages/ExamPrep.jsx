@@ -4,30 +4,66 @@ import ExamSearchFilter from "../components/exams/ExamSearchFilter";
 import ExamGridContainer from "../components/exams/ExamGridContainer";
 import examBgImage from "../assets/exam/exam-bg-imge.webp";
 import axios from "axios";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
 const ExamPrep = () => {
-  const [question, setQuestion] = useState();
-  const handleApplyFilter = async (exam, difficulty, subject) => {
-    try {
-      console.log({
-        category: exam,
-        level: difficulty,
-        exam: subject,
-      });
+  const [question, setQuestion] = useState([]);
+  const navigate = useNavigate();
 
+  const handleApplyFilter = async (exam, difficulty, subject) => {
+    await fetchCards(exam, difficulty, subject);
+  };
+
+  const fetchCards = async (exam, difficulty, subject) => {
+    try {
       const res = await axios.get(
         `https://project100-backend-education-software.onrender.com/api/v1/question/card?category=${exam}&difficulty=${difficulty}&subject=${subject}`,
       );
       setQuestion(res.data.cards);
-      console.log("Object =",Object.keys(res.data))
-      console.log("Card Api", res.data);
     } catch (error) {
       console.log("error", error);
-      console.log(error.respoons);
-      console.log(error.respoons?.data);
     }
   };
+
+  useEffect(() => {
+    fetchCards("All", "All", "All");
+  }, []);
+
+  // Session api
+  const startPractice = async (item) => {
+    try {
+      const token = localStorage.getItem("accessToken");
+      const res = await axios.post(
+        "https://project100-backend-education-software.onrender.com/api/v1/question/question",
+        {
+          category: item.category,
+          level: item.difficulty,
+          exam: item.subject,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        },
+      );
+      navigate(`/practice/${res.data.message.sessionId}`);
+      console.log(res.data.message.sessionId);
+      console.log(res.data);
+    } catch (error) {
+      console.log(error);
+      if (
+        error.response?.status === 401 ||
+        error.response?.status === 403 ||
+        error.response?.status === 500
+      ) {
+        localStorage.removeItem("accessToken");
+        navigate("/login");
+        return;
+      }
+    }
+  };
+
   return (
     <div className="">
       <div className=" z-10">
@@ -52,7 +88,10 @@ const ExamPrep = () => {
           {/* Filter and search section */}
           <ExamSearchFilter onApply={handleApplyFilter} />
           {/* Pyq Gried Section */}
-          <ExamGridContainer question={question}  />
+          <ExamGridContainer
+            question={question}
+            startPractice={startPractice}
+          />
         </div>
       </div>
     </div>

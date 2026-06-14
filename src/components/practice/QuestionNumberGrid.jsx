@@ -1,4 +1,4 @@
-const QuestionNumberGrid = ({ number }) => {
+const QuestionNumberGrid = ({ number, currentIndex, onQuestionClick }) => {
   const numbers = Array.from({ length: number }, (_, i) => i + 1);
 
   return (
@@ -12,7 +12,7 @@ const QuestionNumberGrid = ({ number }) => {
         </span>
       </div>
 
-      <div 
+      <div
         style={{
           display: "grid",
           gridTemplateColumns: "repeat(4, 40px)",
@@ -22,6 +22,11 @@ const QuestionNumberGrid = ({ number }) => {
         {numbers.map((num) => (
           <button
             key={num}
+            onClick={()=> onQuestionClick(num - 1)}
+            className={
+              currentIndex === num - 1 
+              ? "bg-orange-500 text-white" : "bg-white/20 text-white"
+            }
             style={{
               width: "40px",
               height: "36px",
@@ -32,7 +37,6 @@ const QuestionNumberGrid = ({ number }) => {
               fontSize: "13px",
               fontWeight: "500",
               cursor: "pointer",
-              
             }}
           >
             {num}

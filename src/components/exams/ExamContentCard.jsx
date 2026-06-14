@@ -104,9 +104,9 @@ const ExamContentCard = ({
               <span className="text-[12px] text-white/35">{attempts}</span>
             </div>
             <div className="flex gap-2 shrink-0">
-              <Button text="Practice" onClick={primaryButton?.onClick} />
+              <Button text="Practice" className="px-1 py-1" onClick={primaryButton?.onClick} />
 
-              <Button text="Exam" onClick={secondaryButton?.onClick} />
+              <Button text="Exam-mod" className="px-1 py-1" onClick={secondaryButton?.onClick} />
             </div>
           </div>
         </div>

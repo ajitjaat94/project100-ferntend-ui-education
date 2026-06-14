@@ -28,7 +28,7 @@ const Hero = () => {
         />
         <Button
           text="Start Pratice"
-          className="px-3 text-sm md:px-8 bg-orange-500/80 hover:bg-orange-600 border border-orange-700/30"
+          className="px-3 py-2 md:py-3 text-sm md:px-8 bg-orange-500/80 hover:bg-orange-600 border border-orange-700/30"
         />
       </div>
       {/*Search Bar */}

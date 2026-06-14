@@ -4,7 +4,7 @@ const Button = ({ text, className, onClick, type = "button", active = false }) =
     <button
       onClick={onClick}
       type={type}
-      className={`flex items-center justify-center gap-2 whitespace-nowrap py-2.5 rounded-xl active:scale-95
+      className={`flex items-center justify-center gap-2 whitespace-nowrap  rounded-xl active:scale-95
     text-white font-semibold text-sm tracking-wide
     transition-all duration-200 shadow-md ${activeClass} ${className}`}
     >

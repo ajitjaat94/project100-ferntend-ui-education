@@ -25,7 +25,7 @@ const HomeCard = ({ title, description, image, buttonText }) => {
         <div className="absolute bottom-2 left-1/3 max-sm:hidden">
           <Button
             text={buttonText}
-            className="bg-blue-500 px-4 sm:px-3 sm:text-[12px] md:px-4 md:text-sm transition-all duration-200 hover:bg-blue-600 hover:scale-105 active:scale-95"
+            className="bg-blue-500 px-4 py-2  sm:px-3 sm:text-[12px] md:px-4 md:text-sm transition-all duration-200 hover:bg-blue-600 hover:scale-105 active:scale-95"
           />
         </div>
       </div>
