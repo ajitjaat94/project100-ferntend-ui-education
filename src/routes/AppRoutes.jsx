@@ -14,7 +14,7 @@ const AppRoutes = () => {
       <Route path="/" element={<Home />} />
       <Route path="/pyq" element={<PyqPapers />} />
       <Route path="/exams" element={<ExamPrep />} />
-      <Route path="/practice" element={<PracticePage />} />
+      <Route path="/practice/:sessionId" element={<PracticePage />} />
     </Routes>
   );
 };

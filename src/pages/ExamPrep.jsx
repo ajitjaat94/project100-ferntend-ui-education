@@ -7,9 +7,7 @@ import axios from "axios";
 import { useState } from "react";
 
 const ExamPrep = () => {
-  const [sessionId, setSessionId] = useState();
-  const [question, setQuestion] = useState(null);
-  const token = localStorage.getItem("accessToken");
+  const [question, setQuestion] = useState();
   const handleApplyFilter = async (exam, difficulty, subject) => {
     try {
       console.log({
@@ -18,34 +16,12 @@ const ExamPrep = () => {
         exam: subject,
       });
 
-      const res = await axios.post(
-        "https://project100-backend-education-software.onrender.com/api/v1/question/question",
-        {
-          category: exam,
-          level: difficulty,
-          exam: subject,
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        },
+      const res = await axios.get(
+        `https://project100-backend-education-software.onrender.com/api/v1/question/card?category=${exam}&difficulty=${difficulty}&subject=${subject}`,
       );
-      const newSessionId = res.data.message.sessionId;
-      setSessionId(res.data.message.sessionId);
-
-      console.log("first", res.data);
-
-      const questionRes = await axios.get(
-        `https://project100-backend-education-software.onrender.com/api/v1/question/byIndex/${newSessionId}/0`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        },
-      );
-      setQuestion(questionRes.data.message.data);
-      console.log(questionRes.data);
+      setQuestion(res.data.cards);
+      console.log("Object =",Object.keys(res.data))
+      console.log("Card Api", res.data);
     } catch (error) {
       console.log("error", error);
       console.log(error.respoons);
@@ -76,7 +52,7 @@ const ExamPrep = () => {
           {/* Filter and search section */}
           <ExamSearchFilter onApply={handleApplyFilter} />
           {/* Pyq Gried Section */}
-          <ExamGridContainer question={question} sessionId={sessionId} />
+          <ExamGridContainer question={question}  />
         </div>
       </div>
     </div>

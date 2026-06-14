@@ -3,14 +3,30 @@ import Input from "../Input";
 import Button from "../Button";
 
 const subjects = {
-  NEET: ["Biology", "Physics", "Chemistry"],
-  JEE: ["Physics", "Chemistry", "Mathematics"],
-  SSC: ["Math", "English", "GK", "Reasoning"],
-  UPSC: ["History", "Geography", "Polity", "Economics", "Science & Tech"],
-  Banking: ["Quantitative Aptitude", "Reasoning", "English", "GK", "Computer"],
+  All: ["All"],
+  NEET: ["All", "Biology", "Physics", "Chemistry"],
+  JEE: ["All", "Physics", "Chemistry", "Mathematics"],
+  SSC: ["All", "Math", "English", "GK", "Reasoning"],
+  UPSC: [
+    "All",
+    "History",
+    "Geography",
+    "Polity",
+    "Economics",
+    "Science & Tech",
+  ],
+  Banking: [
+    "All",
+    "Quantitative Aptitude",
+    "Reasoning",
+    "English",
+    "GK",
+    "Computer",
+  ],
 };
 
 const exams = [
+  { label: "All", count: "222" },
   { label: "NEET", count: "420" },
   { label: "JEE", count: "380" },
   { label: "SSC", count: "210" },
@@ -19,10 +35,10 @@ const exams = [
 ];
 
 const difficulties = [
+  { label: "All", pct: 100, color: "bg-white/20" },
   { label: "Easy", pct: 40, color: "bg-green-500" },
   { label: "Medium", pct: 35, color: "bg-yellow-500" },
   { label: "Hard", pct: 25, color: "bg-red-500" },
-  { label: "All", pct: 100, color: "bg-white/20" },
 ];
 
 const ExamSearchFilterBar = ({
@@ -114,7 +130,7 @@ const ExamSearchFilterBar = ({
                       key={label}
                       onClick={() => {
                         setExam(label);
-                        setSubject(null);
+                        setSubject("All");
                       }}
                       className={`flex items-center gap-2.5 px-2 py-[5px] rounded-lg border text-left transition-all ${
                         exam === label

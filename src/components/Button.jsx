@@ -1,4 +1,4 @@
-const Button = ({ text, className = "", onClick, type = "button", active = false }) => {
+const Button = ({ text, className, onClick, type = "button", active = false }) => {
   const activeClass = active ? "bg-orange-500 text-slate-900" : "bg-blue-500 ";
   return (
     <button
