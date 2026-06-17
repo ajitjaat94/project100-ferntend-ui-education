@@ -4,6 +4,7 @@ import QuestionPanel from "./QuestionPanel";
 import bgImage from "../../assets/exam/exam-bg-imge.webp";
 import PracticeSidebar from "./PracticeSidebar";
 import FooterHero from "./FooterHero";
+import { useNavigate } from "react-router-dom";
 
 const PracticeLayout = ({
   question,
@@ -13,6 +14,7 @@ const PracticeLayout = ({
   index,
   setIndex,
 }) => {
+  const navigate = useNavigate();
   return (
     <div className="min-h-screen p-5 md:p-5 lg:p-10 flex items-center justify-center  ">
       {/*Desktop Background */}
@@ -46,7 +48,7 @@ const PracticeLayout = ({
         </div>
         {/* Footer Hero */}
         <FooterHero
-          onExit={() => console.log("exit")}
+          onExit={() => navigate("/exams") }
           onSubmit={() => console.log("submit")}
         />
       </div>
