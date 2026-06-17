@@ -3,7 +3,7 @@ import Button from "../components/Button";
 import Logo from "../components/Logo";
 import loginBg from "../assets/baground-imagel.webp";
 import { useState } from "react";
-import axios from "axios";
+import axiosInstance from "../services/axiosInstance";
 import { useNavigate } from "react-router-dom";
 //-------------------------------------------------------------------------------------------------------------
 
@@ -28,11 +28,10 @@ const Signup = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.post(
-        "https://project100-backend-education-software.onrender.com/api/v1/auth/signup",
-        formData,
-        { withCredentials: true },
-      );
+      //Signup Api
+      const response = await axiosInstance.post("/auth/signup", formData, {
+        withCredentials: true,
+      });
       console.log(response.data);
       setMessage(response.data.message);
       setIsSuccess(true);
@@ -107,7 +106,10 @@ const Signup = () => {
             </p>
           )}
 
-          <Button text="Sign Up" className=" bg-orange-500/80 hover:bg-orange-600 border border-orange-700/60"/>
+          <Button
+            text="Sign Up"
+            className=" bg-orange-500/80 hover:bg-orange-600 border py-2 border-orange-700/60"
+          />
         </form>
       </div>
     </div>

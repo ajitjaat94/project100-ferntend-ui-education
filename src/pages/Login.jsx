@@ -3,12 +3,12 @@ import Button from "../components/Button";
 import Logo from "../components/Logo";
 import loginBg from "../assets/baground-imagel.webp";
 import { useState } from "react";
-import axios from "axios";
+import axiosInstance from "../services/axiosInstance";
 import { useNavigate } from "react-router-dom";
 //---------------------------------------------------------------------------------------
 
 const Login = () => {
-   //Navigate system
+  //Navigate system
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
     email: "",
@@ -17,7 +17,7 @@ const Login = () => {
   const [message, setMessage] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState([]);
-//callect data
+  //callect data
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
     setError([]);
@@ -25,32 +25,29 @@ const Login = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.post(
-        "https://project100-backend-education-software.onrender.com/api/v1/auth/login",
-        formData,
-        { withCredentials: true },
-      );
+      //Login Api
+      const response = await axiosInstance.post("/auth/login", formData, {
+        withCredentials: true,
+      });
       console.log(response.data);
-      console.log("full Response -",response);
-      console.log("DATA-",response.data);
-      console.log("token = " , response.data.accessToken);
-      
-      
-      
+      console.log("full Response -", response);
+      console.log("DATA-", response.data);
+      console.log("token = ", response.data.accessToken);
+
       setMessage(response.data.message);
       setIsSuccess(true);
       //logic
       if (response.data.success) {
         localStorage.setItem("accessToken", response.data.accessToken);
         setTimeout(() => {
-          navigate("/")
+          navigate("/");
         }, 1000);
         console.log("accessToken", localStorage.getItem("accessToken"));
       }
     } catch (error) {
-      console.log("FullERROR",error);
-      console.log("ERROR REsponse",error.response)
-      
+      console.log("FullERROR", error);
+      console.log("ERROR REsponse", error.response);
+
       console.log("Backend Error", error.response?.data);
       setMessage(error.response?.data?.message);
       setError(error.response?.data?.error || []);
@@ -102,7 +99,11 @@ const Login = () => {
             </p>
           )}
 
-          <Button type="submit " text="Log In" className=" bg-orange-500/80 hover:bg-orange-600 border border-orange-700/30"/>
+          <Button
+            type="submit "
+            text="Log In"
+            className=" bg-orange-500/80 hover:bg-orange-600 border py-2 border-orange-700/30"
+          />
         </form>
       </div>
     </div>

@@ -3,7 +3,7 @@ import examHeroImage from "../assets/exam/exam-hero-image.webp";
 import ExamSearchFilter from "../components/exams/ExamSearchFilter";
 import ExamGridContainer from "../components/exams/ExamGridContainer";
 import examBgImage from "../assets/exam/exam-bg-imge.webp";
-import axios from "axios";
+import axiosInstance from "../services/axiosInstance";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -17,8 +17,8 @@ const ExamPrep = () => {
 
   const fetchCards = async (exam, difficulty, subject) => {
     try {
-      const res = await axios.get(
-        `https://project100-backend-education-software.onrender.com/api/v1/question/card?category=${exam}&difficulty=${difficulty}&subject=${subject}`,
+      const res = await axiosInstance.get(
+        `/question/card?category=${exam}&difficulty=${difficulty}&subject=${subject}`,
       );
       setQuestion(res.data.cards);
     } catch (error) {
@@ -34,8 +34,8 @@ const ExamPrep = () => {
   const startPractice = async (item) => {
     try {
       const token = localStorage.getItem("accessToken");
-      const res = await axios.post(
-        "https://project100-backend-education-software.onrender.com/api/v1/question/question",
+      const res = await axiosInstance.post(
+        "/question/question",
         {
           category: item.category,
           level: item.difficulty,

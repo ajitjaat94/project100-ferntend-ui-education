@@ -1,4 +1,5 @@
 import PracticeLayout from "../components/practice/PracticeLayout";
+import axiosInstance from "../services/axiosInstance";
 import axios from "axios";
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
@@ -9,27 +10,31 @@ const PracticePage = () => {
   const [question, setQuestion] = useState(null);
   const [totalQuestion, setTotalQuestion] = useState(0);
 
-  const fetchQuestion = async () => {
+  const fetchQuestion = async (signal) => {
     try {
-      const token = localStorage.getItem("accessToken");
-      const res = await axios.get(
-        `https://project100-backend-education-software.onrender.com/api/v1/question/byIndex/${sessionId}/${index}`,
+      const res = await axiosInstance.get(
+        `/question/byIndex/${sessionId}/${index}`,
         {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
+          signal,
         },
       );
       setQuestion(res.data.message.data);
       setTotalQuestion(res.data.message.session.totalQuestion);
       console.log(res.data);
     } catch (error) {
+      if (axios.isCancel(error)) return;
       console.log(error);
     }
   };
+
   useEffect(() => {
-    fetchQuestion();
-  }, [index]);
+    const controller = new AbortController();
+    // call fetch asynchronously inside the effect to avoid synchronous setState
+    (async () => {
+      await fetchQuestion(controller.signal);
+    })();
+    return () => controller.abort();
+  }, [index, sessionId]);
 
   return (
     <>

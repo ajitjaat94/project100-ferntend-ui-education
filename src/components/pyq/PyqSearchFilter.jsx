@@ -1,4 +1,4 @@
-import axios from "axios";
+import axiosInstance from "../../services/axiosInstance";
 import SearchFilterBar from "./SearchFilterBar";
 import { useState, useEffect } from "react";
 
@@ -9,8 +9,8 @@ const PyqSearchFilter = ({ setPyqData }) => {
 
   //Apply filter
   const handleApplyFilter = async () => {
-    const res = await axios.get(
-      `https://project100-backend-education-software.onrender.com/api/v1/pdf/pdfs?exam=${category}&year=${year}`,
+    const res = await axiosInstance.get(
+      `/pdf/pdfs?exam=${category}&year=${year}`,
     );
     setPyqData(res.data.data);
     console.log(res.data);
@@ -18,9 +18,7 @@ const PyqSearchFilter = ({ setPyqData }) => {
   // Default filter
   useEffect(() => {
     const fetchDefaultData = async () => {
-      const res = await axios.get(
-        `https://project100-backend-education-software.onrender.com/api/v1/pdf/pdfs`,
-      );
+      const res = await axiosInstance.get(`/pdf/pdfs`);
       setPyqData(res.data.data);
     };
     fetchDefaultData();

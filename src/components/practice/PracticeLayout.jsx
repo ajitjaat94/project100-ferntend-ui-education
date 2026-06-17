@@ -28,7 +28,7 @@ const PracticeLayout = ({
           {/* Question Number Grid */}
           <QuestionNumberGrid
             number={totalQuestion}
-            currendIndex={index}
+            currentIndex={index}
             onQuestionClick={setIndex}
           />
 
