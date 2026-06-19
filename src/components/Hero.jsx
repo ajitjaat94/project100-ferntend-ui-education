@@ -5,10 +5,12 @@ import HomeCard from "./HomeCard";
 import pyqIcon from "../assets/iconCollage.webp";
 import praticeIcon from "../assets/pratice-question.webp";
 import eductionIcon from "../assets/eduction.webp";
+import { useNavigate } from "react-router-dom";
 
 //----------------------------------------------------------------------------------------------------------------------------------------
 
 const Hero = () => {
+  const navigate = useNavigate();
   return (
     <section className="flex flex-col items-center text-center">
       <h1 className="text-3xl md:text-6xl font-bold text-white leading-tight md:mt-10">
@@ -23,10 +25,12 @@ const Hero = () => {
       {/*Buttons  */}
       <div className="flex flex-col md:flex-row gap-7 mt-6 ">
         <Button
+          onClick={() => navigate("/pyq")}
           text="Explore PYQs"
           className="hidden md:block px-8 bg-blue-600/80 hover:bg-blue-700 border border-blue-700/30"
         />
         <Button
+          onClick={() => navigate("/exams")}
           text="Start Pratice"
           className="px-3 py-2 md:py-3 text-sm md:px-8 bg-orange-500/80 hover:bg-orange-600 border border-orange-700/30"
         />
@@ -53,6 +57,7 @@ const Hero = () => {
           description="NEET , JEE & All Competitive Exma PYQs"
           image={pyqIcon}
           buttonText="Explore papers"
+          onLink={() => navigate("/pyq")}
         />
 
         <HomeCard
@@ -60,6 +65,7 @@ const Hero = () => {
           description="Quizzes & Topic-Wise Test"
           image={praticeIcon}
           buttonText="Start Quizzes"
+          onLink={() => navigate("/exams")}
         />
 
         <HomeCard
@@ -67,6 +73,7 @@ const Hero = () => {
           description="Latest Exam & Education Updates"
           image={eductionIcon}
           buttonText="View News"
+          onLink={() => navigate("/news")}
         />
       </div>
     </section>

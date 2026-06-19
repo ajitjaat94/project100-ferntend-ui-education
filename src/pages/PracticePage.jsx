@@ -2,14 +2,15 @@ import PracticeLayout from "../components/practice/PracticeLayout";
 import axiosInstance from "../services/axiosInstance";
 import axios from "axios";
 import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useLocation } from "react-router-dom";
 
 const PracticePage = () => {
   const { sessionId } = useParams();
   const [index, setIndex] = useState(0);
   const [question, setQuestion] = useState(null);
   const [totalQuestion, setTotalQuestion] = useState(0);
-
+  const [answer, setAnswer] = useState([]);
+  //Question index api
   const fetchQuestion = async (signal) => {
     try {
       const res = await axiosInstance.get(
@@ -20,12 +21,13 @@ const PracticePage = () => {
       );
       setQuestion(res.data.message.data);
       setTotalQuestion(res.data.message.session.totalQuestion);
-      console.log(res.data);
+      //console.log(res.data);
     } catch (error) {
       if (axios.isCancel(error)) return;
       console.log(error);
     }
   };
+  //console.log("SessionId=", sessionId);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -36,17 +38,61 @@ const PracticePage = () => {
     return () => controller.abort();
   }, [index, sessionId]);
 
+  //Submit api
+  const handleAnswer = (selectOption) => {
+    setAnswer((prev) => {
+      const filtered = prev.filter((item) => item.questionId !== question._id);
+      return [
+        ...filtered,
+        {
+          questionId: question._id,
+          selectOption,
+        },
+      ];
+    });
+  };
+  console.log("sessionId", sessionId);
+
+  const submitAnswer = async () => {
+    try {
+      await axiosInstance.post("/question/submit", {
+        sessionId,
+        answers: answer,
+      });
+      //console.log("submit api", res.data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const handleNext = async () => {
+    await submitAnswer();
+    if (index < totalQuestion - 1) {
+      setIndex((prev) => prev + 1);
+    }
+  };
+  //console.log("sumitAnswer", submitAnswer);
+  //console.log("answer", answer);
+
+  //
+  const location = useLocation();
+  const { title, subject, total } = location.state || {};
+
   return (
     <>
       <PracticeLayout
         question={question}
-        onNext={() => setIndex((prev) => prev + 1)}
         onSkip={() => {
           setIndex((prev) => prev + 1);
         }}
         totalQuestion={totalQuestion}
         index={index}
         setIndex={setIndex}
+        onAnswer={handleAnswer}
+        title={title}
+        subject={subject}
+        total={total}
+        nextButton={handleNext}
       />
     </>
   );

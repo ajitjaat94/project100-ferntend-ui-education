@@ -29,11 +29,6 @@ const Login = () => {
       const response = await axiosInstance.post("/auth/login", formData, {
         withCredentials: true,
       });
-      console.log(response.data);
-      console.log("full Response -", response);
-      console.log("DATA-", response.data);
-      console.log("token = ", response.data.accessToken);
-
       setMessage(response.data.message);
       setIsSuccess(true);
       //logic
@@ -42,13 +37,11 @@ const Login = () => {
         setTimeout(() => {
           navigate("/");
         }, 1000);
-        console.log("accessToken", localStorage.getItem("accessToken"));
+        //console.log("accessToken", localStorage.getItem("accessToken"));
       }
     } catch (error) {
-      console.log("FullERROR", error);
-      console.log("ERROR REsponse", error.response);
+      console.log(error);
 
-      console.log("Backend Error", error.response?.data);
       setMessage(error.response?.data?.message);
       setError(error.response?.data?.error || []);
       setIsSuccess(false);

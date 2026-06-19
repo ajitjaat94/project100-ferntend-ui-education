@@ -1,10 +1,6 @@
 import { useState, useEffect } from "react";
 
-const PracticeHeader = ({
-  title = "SSC CGL",
-  subtitle = "Gk",
-  totalQuestions = "25",
-}) => {
+const PracticeHeader = ({ title, subtitle, total }) => {
   const [seconds, setSeconds] = useState(59 * 60 + 50);
 
   useEffect(() => {
@@ -27,7 +23,7 @@ const PracticeHeader = ({
             {title}
           </span>
           <span className="text-[11px] text-white/30 hidden sm:block truncate">
-            {subtitle} · {totalQuestions} Questions
+            {subtitle} · {total} Questions
           </span>
         </div>
 

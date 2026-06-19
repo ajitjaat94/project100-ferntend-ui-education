@@ -1,6 +1,6 @@
 import Button from "./Button";
 
-const HomeCard = ({ title, description, image, buttonText }) => {
+const HomeCard = ({ title, description, image, buttonText, onLink }) => {
   return (
     <div
       className="w-full max-w-[320px] sm:max-w-[90vw] md:max-w-[320px] bg-white rounded-2xl md:rounded-2xl shadow-lg overflow-hidden transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-1 hover:scale-[1.02]
@@ -24,6 +24,7 @@ const HomeCard = ({ title, description, image, buttonText }) => {
 
         <div className="absolute bottom-2 left-1/3 max-sm:hidden">
           <Button
+            onClick={onLink}
             text={buttonText}
             className="bg-blue-500 px-4 py-2  sm:px-3 sm:text-[12px] md:px-4 md:text-sm transition-all duration-200 hover:bg-blue-600 hover:scale-105 active:scale-95"
           />
@@ -47,6 +48,7 @@ const HomeCard = ({ title, description, image, buttonText }) => {
         {/* Button visible only on mobile */}
         <div className="hidden max-sm:block">
           <Button
+            onClick={onLink}
             text={buttonText}
             className="bg-blue-500 px-3 text-[11px] transition-all duration-200 hover:bg-blue-600 hover:scale-105 active:scale-95"
           />

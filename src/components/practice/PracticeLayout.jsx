@@ -8,11 +8,15 @@ import { useNavigate } from "react-router-dom";
 
 const PracticeLayout = ({
   question,
-  onNext,
   onSkip,
+  onAnswer,
   totalQuestion,
   index,
   setIndex,
+  title,
+  subject,
+  total,
+  nextButton
 }) => {
   const navigate = useNavigate();
   return (
@@ -24,7 +28,7 @@ const PracticeLayout = ({
       ></div>
       <div className="relative z-10 bg-white/15 border border-white/10 rounded-xl overflow-hidden">
         {/* PraticeHeader */}
-        <PracticeHeader />
+        <PracticeHeader title={title} subtitle={subject} total={total} />
 
         <div className="flex flex-col lg:flex-row gap-4 md:gap-10 lg:gap-15 justify-center items-start">
           {/* Question Number Grid */}
@@ -39,8 +43,9 @@ const PracticeLayout = ({
             number={1}
             question={question?.question || ""}
             options={question?.option || []}
-            onNext={onNext}
             onSkip={onSkip}
+            onAnswer={onAnswer}
+            nextButton={nextButton}
           />
 
           {/* right sidebar */}
@@ -48,7 +53,7 @@ const PracticeLayout = ({
         </div>
         {/* Footer Hero */}
         <FooterHero
-          onExit={() => navigate("/exams") }
+          onExit={() => navigate("/exams")}
           onSubmit={() => console.log("submit")}
         />
       </div>

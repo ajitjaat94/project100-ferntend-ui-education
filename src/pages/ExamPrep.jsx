@@ -21,6 +21,7 @@ const ExamPrep = () => {
         `/question/card?category=${exam}&difficulty=${difficulty}&subject=${subject}`,
       );
       setQuestion(res.data.cards);
+      // console.log("Card", res.data);
     } catch (error) {
       console.log("error", error);
     }
@@ -47,9 +48,15 @@ const ExamPrep = () => {
           },
         },
       );
-      navigate(`/practice/${res.data.message.sessionId}`);
-      console.log(res.data.message.sessionId);
-      console.log(res.data);
+      navigate(`/practice/${res.data.message.sessionId}`, {
+        state: {
+          title: item.title,
+          subject: item.subject,
+          total: item.totalQuestions,
+        },
+      });
+      //console.log(res.data.message.sessionId);
+      //console.log(res.data);
     } catch (error) {
       console.log(error);
       if (

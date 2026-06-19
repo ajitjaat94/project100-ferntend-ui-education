@@ -20,16 +20,12 @@ axiosInstance.interceptors.response.use(
   (response) => response,
 
   async (error) => {
-    console.log("INTERCEPTOR RUNNING");
-
     const originalRequest = error.config;
 
     if (error.response?.status === 401 && !originalRequest._retry) {
       originalRequest._retry = true;
 
       try {
-        console.log("CALLING REFRESH API");
-
         const res = await axios.post(
           "https://project100-backend-education-software.onrender.com/api/v1/refresh/refresh",
           {},
@@ -37,8 +33,6 @@ axiosInstance.interceptors.response.use(
             withCredentials: true,
           },
         );
-        console.log("COOKIES", res.cookies);
-        console.log("REFRESH SUCCESS", res.data);
 
         const newToken = res.data.accessToken;
 
@@ -49,8 +43,6 @@ axiosInstance.interceptors.response.use(
         return axiosInstance(originalRequest);
       } catch (refreshError) {
         console.log("Refresh error");
-        console.log("REFRESH FAILED", refreshError);
-        console.log(refreshError.response?.data);
 
         localStorage.removeItem("accessToken");
 

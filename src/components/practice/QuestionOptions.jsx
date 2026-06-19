@@ -1,9 +1,9 @@
 import { useState } from "react";
 import ActionButtons from "./ActionButtons";
 
-const QuestionOptions = ({ options, onNext, onSkip }) => {
+const QuestionOptions = ({ options,  onSkip, onAnswer, nextButton }) => {
+  console.log("nextButton", nextButton)
   const [selected, setSelected] = useState(null);
-  console.log("Options",options)
   return (
     <div className="">
       {/* Options */}
@@ -14,7 +14,10 @@ const QuestionOptions = ({ options, onNext, onSkip }) => {
           return (
             <button
               key={i}
-              onClick={() => setSelected(i)}
+              onClick={() => {
+                setSelected(i);
+                onAnswer(i);
+              }}
               className={`flex items-center gap-4 px-4 py-3.5 rounded-xl  text-left transition-all ${
                 isSelected
                   ? "border-orange-500/50 bg-orange-500/8"
@@ -56,7 +59,7 @@ const QuestionOptions = ({ options, onNext, onSkip }) => {
         <ActionButtons
           text="Next →"
           onClick={() => {
-            onNext?.(selected);
+            nextButton();
             setSelected(null);
           }}
           className="w-28"

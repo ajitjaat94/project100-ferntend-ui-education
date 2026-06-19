@@ -31,6 +31,7 @@ const Navbar = () => {
       <div className="hidden md:flex items-center gap-1">
         {navLinks.map((link) => (
           <Link
+            key={link.href}
             to={link.href}
             className="flex items-center gap-1.5 px-4 py-2 rounded-xl
         text-white/70 font-medium text-xl tracking-wide
@@ -76,6 +77,7 @@ const Navbar = () => {
         >
           {navLinks.map((item) => (
             <Link
+              key={item.href}
               to={item.href}
               className="flex items-center gap-3 px-4 py-3 rounded-xl
           text-white font-medium text-sm cursor-pointer bg-orange-500
