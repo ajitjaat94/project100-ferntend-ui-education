@@ -5,6 +5,7 @@ import Home from "../pages/Home";
 import PyqPapers from "../pages/PyqPapers";
 import ExamPrep from "../pages/ExamPrep";
 import PracticePage from "../pages/PracticePage";
+import Result from "../pages/Result";
 
 const AppRoutes = () => {
   return (
@@ -15,6 +16,7 @@ const AppRoutes = () => {
       <Route path="/pyq" element={<PyqPapers />} />
       <Route path="/exams" element={<ExamPrep />} />
       <Route path="/practice/:sessionId" element={<PracticePage />} />
+      <Route path="/result" element={<Result />} />
     </Routes>
   );
 };
