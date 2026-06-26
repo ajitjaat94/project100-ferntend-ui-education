@@ -2,7 +2,7 @@ import { useState } from "react";
 import ActionButtons from "./ActionButtons";
 
 const QuestionOptions = ({ options,  onSkip, onAnswer, nextButton }) => {
-  console.log("nextButton", nextButton)
+  //console.log("nextButton", nextButton)
   const [selected, setSelected] = useState(null);
   return (
     <div className="">

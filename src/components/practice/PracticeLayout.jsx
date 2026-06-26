@@ -16,7 +16,8 @@ const PracticeLayout = ({
   title,
   subject,
   total,
-  nextButton
+  nextButton,
+  submitResult,
 }) => {
   const navigate = useNavigate();
   return (
@@ -54,7 +55,9 @@ const PracticeLayout = ({
         {/* Footer Hero */}
         <FooterHero
           onExit={() => navigate("/exams")}
-          onSubmit={() => console.log("submit")}
+          onSubmit={() => {
+            submitResult();
+          }}
         />
       </div>
     </div>

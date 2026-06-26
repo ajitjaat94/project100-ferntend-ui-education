@@ -2,9 +2,10 @@ import PracticeLayout from "../components/practice/PracticeLayout";
 import axiosInstance from "../services/axiosInstance";
 import axios from "axios";
 import { useState, useEffect } from "react";
-import { useParams, useLocation } from "react-router-dom";
+import { useParams, useLocation, useNavigate } from "react-router-dom";
 
 const PracticePage = () => {
+  const navigate = useNavigate();
   const { sessionId } = useParams();
   const [index, setIndex] = useState(0);
   const [question, setQuestion] = useState(null);
@@ -78,6 +79,23 @@ const PracticePage = () => {
   const location = useLocation();
   const { title, subject, total } = location.state || {};
 
+  //Result Api
+
+  const resultData = async () => {
+    try {
+      const res = await axiosInstance.get(`/question/result/${sessionId}`);
+      navigate("/result", {
+        state: res.data,
+      });
+      console.log(res.data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+  const handleSubmit = async () => {
+    await submitAnswer();
+    await resultData();
+  };
   return (
     <>
       <PracticeLayout
@@ -93,6 +111,7 @@ const PracticePage = () => {
         subject={subject}
         total={total}
         nextButton={handleNext}
+        submitResult={handleSubmit}
       />
     </>
   );

@@ -1,11 +1,15 @@
-import ResultLayout from "../components/result/ResultLayout"
+import ResultLayout from "../components/result/ResultLayout";
+import { useLocation } from "react-router-dom";
 
-const result = () => {
+const Result = () => {
+  const location = useLocation();
+  const result = location.state;
+  console.log("Result Page",result);
   return (
-  <>
-  <ResultLayout/>
-  </>
-  )
-}
+    <>
+      <ResultLayout result={result} />
+    </>
+  );
+};
 
-export default result
+export default Result;

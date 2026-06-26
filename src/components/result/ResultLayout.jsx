@@ -8,18 +8,18 @@ const ResultLayout = ({
   title = "SSC CGL Exam ",
   subject = "All",
   total = 100,
+  result,
 }) => {
   const navigate = useNavigate();
   return (
     <section className="">
-
       <div className="relative overflow-hidden min-h-screen p-2 flex items-center justify-center ">
         {/*Desktop Background */}
-         <div
-        className="absolute inset-0 bg-cover bg-center "
-        style={{ backgroundImage: `url(${bgImage})` }}
-      ></div> 
-        <div className="relative z-10  bg-white/15 border border-white/10 rounded-xl overflow-hidden">
+        <div
+          className="absolute inset-0 bg-cover bg-center "
+          style={{ backgroundImage: `url(${bgImage})` }}
+        ></div>
+        <div className="relative z-10  bg-white/10 border border-white/10 backdrop-blur-sm rounded-xl overflow-hidden">
           {/* PraticeHeader */}
           <ResultHeader title={title} subtitle={subject} total={total} />
 
@@ -29,14 +29,14 @@ const ResultLayout = ({
 
             {/* Question Panel */}
             <ResultStats
-              score={72}
-              total={100}
-              correct={72}
-              incorrect={24}
-              unattempted={4}
+              score={result.correct}
+              total={result.totalQuestion}
+              correct={result.correct}
+              incorrect={result.wrong}
+              unattempted={result.unattemptQuestions}
               rank={1587}
               totalRank={45231}
-              percentile={84.32}
+              percentile={result.percentage}
             />
 
             {/* right sidebar */}
