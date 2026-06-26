@@ -11,14 +11,15 @@ const ResultLayout = ({
 }) => {
   const navigate = useNavigate();
   return (
-    <section className="bg-gray-500">
-      <div className="min-h-screen p-5 md:p-5 lg:p-10 flex items-center justify-center  ">
+    <section className="">
+
+      <div className="relative overflow-hidden min-h-screen p-2 flex items-center justify-center ">
         {/*Desktop Background */}
          <div
         className="absolute inset-0 bg-cover bg-center "
         style={{ backgroundImage: `url(${bgImage})` }}
       ></div> 
-        <div className="relative z-10 bg-white/15 border border-white/10 rounded-xl overflow-hidden">
+        <div className="relative z-10  bg-white/15 border border-white/10 rounded-xl overflow-hidden">
           {/* PraticeHeader */}
           <ResultHeader title={title} subtitle={subject} total={total} />
 
