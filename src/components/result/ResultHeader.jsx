@@ -1,6 +1,6 @@
 const ResultHeader = ({ title, subtitle, total }) => {
   return (
-    <section className=" border-b border-white/8 bg-white/70 sticky top-0 z-50">
+    <section className=" border-b border-white/8 bg-white/60 sticky top-0 z-50">
       <div className="flex items-center justify-between px-4 sm:px-6 h-14">
         {/* Title */}
         <div className="flex flex-col min-w-0">
