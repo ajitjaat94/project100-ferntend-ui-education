@@ -3,11 +3,20 @@ import { useLocation } from "react-router-dom";
 
 const Result = () => {
   const location = useLocation();
-  const result = location.state;
-  console.log("Result Page",result);
+  //console.log("location", location);
+  //console.log("location state", location.state);
+  const result = location.state.result;
+  const { title, subject, total } = location.state || {};
+  //console.log("tilte", title, subject, total);
+  //console.log("Result Page", result);
   return (
     <>
-      <ResultLayout result={result} />
+      <ResultLayout
+        result={result}
+        title={title}
+        subject={subject}
+        total={total}
+      />
     </>
   );
 };

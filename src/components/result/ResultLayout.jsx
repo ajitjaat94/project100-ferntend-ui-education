@@ -4,12 +4,7 @@ import ResultStats from "./ResultStats";
 import ResultFooter from "./ResultFooter";
 import { useNavigate } from "react-router-dom";
 import bgImage from "../../assets/bgReuse.webp";
-const ResultLayout = ({
-  title = "SSC CGL Exam ",
-  subject = "All",
-  total = 100,
-  result,
-}) => {
+const ResultLayout = ({ title, subject, total, result }) => {
   const navigate = useNavigate();
   return (
     <section className="">
@@ -25,7 +20,12 @@ const ResultLayout = ({
 
           <div className="flex flex-col lg:flex-row gap-4 md:gap-10 lg:gap-15 justify-center items-start">
             {/* result side panel */}
-            <ResultSideBar />
+            <ResultSideBar
+              date="May 12, 2023 · 10:30 AM"
+              total={total}
+              totalTime="60 Min"
+              timeTaken="48 Min 32 Sec"
+            />
 
             {/* Question Panel */}
             <ResultStats

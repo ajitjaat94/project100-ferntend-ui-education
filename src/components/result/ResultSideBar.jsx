@@ -1,10 +1,5 @@
 import trophyImage from "../../assets/result/trophy.webp";
-const ResultSideBar = ({
-  date = "May 12, 2023 · 10:30 AM",
-  totalQuestions = 100,
-  totalTime = "60 Min",
-  timeTaken = "48 Min 32 Sec",
-}) => {
+const ResultSideBar = ({ date, total, totalTime, timeTaken }) => {
   return (
     <div className="w-55 min-h-[50vh] bg-white/15   border-r border-white/1 flex flex-col">
       {/* Trophy section */}
@@ -31,7 +26,7 @@ const ResultSideBar = ({
           <p className="text-[10px] font-semibold text-gray-500 tracking-wider uppercase  mb-1">
             Total Questions
           </p>
-          <p className="text-[13px] text-gray-700 ">{totalQuestions}</p>
+          <p className="text-[13px] text-gray-700 ">{total}</p>
         </div>
 
         <div className="py-2.5 border-b border-gray-500">

@@ -77,15 +77,15 @@ const PracticePage = () => {
 
   //
   const location = useLocation();
+  //console.log("practicePage", location.state);
   const { title, subject, total } = location.state || {};
 
   //Result Api
-
   const resultData = async () => {
     try {
-      const res = await axiosInstance.get(`/question/result/${sessionId}`);
+      const res = await axiosInstance.get(`/question/result/${sessionId}`, {});
       navigate("/result", {
-        state: res.data,
+        state: { result: res.data, title, subject, total },
       });
       console.log(res.data);
     } catch (error) {
