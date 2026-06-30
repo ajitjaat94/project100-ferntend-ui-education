@@ -1,4 +1,5 @@
 import Navbar from "../components/Navbar";
+// Pages Hero Use like - pyq-paper, Exam-prep
 
 const PageHero = ({ title, subtitle, image }) => {
   return (

@@ -26,17 +26,22 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className="relative flex items-center justify-between px-6 py-3 md:flex  gap-0.5 bg-white/2  backdrop-blur-sm border border-white/20 rounded-2xl ">
-      <Logo textClassName="text-white text-lx" imageClassName="w-12" />
+    // Navebar
+    <nav className="relative flex items-center justify-between px-4 md:px-6 py-3 gap-0.5 bg-white/2 backdrop-blur-sm border border-white/20 rounded-2xl">
+      <Logo
+        textClassName="text-white text-lg"
+        imageClassName="w-10 md:w-12"
+        imageClassName="w-12"
+      />
       <div className="hidden md:flex items-center gap-1">
         {navLinks.map((link) => (
           <Link
             key={link.href}
             to={link.href}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-xl
-        text-white/70 font-medium text-xl tracking-wide
-        hover:text-white hover:bg-white/10
-        transition-all duration-200"
+            className="flex items-center gap-1.5 px-3 lg:px-4 py-2 rounded-xl
+    text-white/70 font-medium text-sm lg:text-base tracking-wide
+    hover:text-white hover:bg-white/10
+    transition-all duration-200"
           >
             <span className="text-base">{link.icon}</span>
             {link.label}
@@ -53,7 +58,7 @@ const Navbar = () => {
         <Button
           text="Signup"
           onClick={() => navigate("/signup")}
-          className="px-3 py-1 text-sm md:px-5 md:py-2 md:text-base  bg-orange-500/80 hover:bg-orange-600 border border-orange-700/30"
+          className="md:hidden lg:block px-3 py-1 text-sm md:px-5 md:py-2 md:text-base  bg-orange-500/80 hover:bg-orange-600 border border-orange-700/30"
         />
       </div>
       <div className="flex items-center gap-3 md:hidden ">

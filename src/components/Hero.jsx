@@ -13,7 +13,7 @@ const Hero = () => {
   const navigate = useNavigate();
   return (
     <section className="flex flex-col items-center text-center">
-      <h1 className="text-3xl md:text-6xl font-bold text-white leading-tight md:mt-10">
+      <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white leading-tight md:mt-10">
         Find & Pratice
         <br />
         <span className="text-orange-400">Exam Papers & PYQs</span>
@@ -51,7 +51,7 @@ const Hero = () => {
         />
       </div>
       {/* Cards */}
-      <div className="flex flex-col sm:flex-col md:flex-row items-center justify-center gap-8 md:gap-12 lg:gap-20 pt-10 px-4 md:px-8 flex-wrap">
+      <div className="flex flex-col sm:flex-col md:flex-row items-center justify-center gap-3 md:gap-3 lg:gap-20 pt-10 px-4 md:px-2 flex-wrap">
         <HomeCard
           title="Exam papers"
           description="NEET , JEE & All Competitive Exma PYQs"

@@ -2,7 +2,7 @@ import Logo from "../components/Logo";
 
 const Footer = () => {
   return (
-    <footer className="bg-white/10 backdrop-blur-lg text-white border-t border-white/30 py-4 mt-25">
+    <footer className="bg-white/10 backdrop-blur-lg text-white border-t border-white/30 py-4 ">
       <div className="max-w-7xl mx-auto  flex items-center justify-between">
         <Logo />
       </div>
