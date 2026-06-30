@@ -2,15 +2,7 @@ import { useState } from "react";
 import Input from "../Input";
 import Button from "../Button";
 
-const SearchFilterBar = ({
-  category,
-  setCategory,
-  difficulty,
-  setDifficulty,
-  year,
-  setYear,
-  onApply,
-}) => {
+const SearchFilterBar = ({ category, setCategory, year, setYear, onApply }) => {
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   const categories = [
@@ -30,31 +22,7 @@ const SearchFilterBar = ({
     { label: "2022", count: "162" },
   ];
 
-  const difficulties = [
-    {
-      label: "Easy",
-      pct: 40,
-      color: "bg-green-500",
-      textColor: "text-green-400",
-    },
-    {
-      label: "Medium",
-      pct: 35,
-      color: "bg-yellow-500",
-      textColor: "text-yellow-400",
-    },
-    { label: "Hard", pct: 25, color: "bg-red-500", textColor: "text-red-400" },
-    {
-      label: "All",
-      pct: 100,
-      color: "bg-white/20",
-      textColor: "text-white/40",
-    },
-  ];
-
-  const activeCount = [category, difficulty, year].filter(
-    (v) => v !== "All",
-  ).length;
+  const activeCount = [category, year].filter((v) => v !== "All").length;
 
   const HamburgerIcon = (
     <svg
@@ -81,13 +49,13 @@ const SearchFilterBar = ({
   );
 
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6">
-      <div className="bg-[#0f1535] border border-blue-900/40 rounded-2xl overflow-hidden shadow-xl">
+    <section className="max-w-7xl mx-auto px-3 sm:px-6">
+      <div className="bg-[#0f1535] border border-blue-900/40 rounded-xl sm:rounded-2xl overflow-hidden shadow-xl">
         {/* Search row — always visible */}
         <div className="flex items-center border-b border-blue-900/30">
-          <div className="flex flex-1 items-center gap-3 px-5 h-[52px]">
+          <div className="flex flex-1 items-center gap-2 sm:gap-3 px-3 sm:px-5 h-12 sm:h-13">
             <svg
-              className="w-[17px] h-[17px] text-white/30 shrink-0"
+              className="w-4 h-4 sm:w-4.25 sm:h-4.25 text-white/30 shrink-0"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
@@ -98,18 +66,18 @@ const SearchFilterBar = ({
             </svg>
             <Input
               placeholder="Search questions, topics, exams..."
-              className="w-full bg-transparent outline-none text-white placeholder:text-white/25 text-sm"
+              className="w-full bg-transparent outline-none text-white placeholder:text-white/25 text-xs sm:text-sm"
             />
           </div>
 
-          {/* Filter toggle — using Button component */}
+          {/* Filter toggle */}
           <Button
             text="Filters"
             onClick={() => setFiltersOpen((prev) => !prev)}
             icon={filtersOpen ? CloseIcon : HamburgerIcon}
             active={filtersOpen}
             badge={activeCount}
-            className={`flex items-center gap-2 px-5 h-[52px] border-l border-blue-900/30 text-sm font-medium transition-colors shrink-0 ${
+            className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 h-12 sm:h-13 border-l border-blue-900/30 text-xs sm:text-sm font-medium transition-colors shrink-0 ${
               filtersOpen
                 ? "text-orange-400 bg-orange-500/10"
                 : "text-white/40 hover:text-white/70"
@@ -121,18 +89,18 @@ const SearchFilterBar = ({
         {filtersOpen && (
           <>
             {/* Filter columns */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-blue-900/30">
+            <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-blue-900/30">
               {/* Category */}
               <div className="p-4 sm:p-5">
                 <p className="text-[10px] font-bold tracking-[1.3px] uppercase text-blue-400/50 mb-3">
                   Category
                 </p>
-                <div className="flex flex-col gap-0.5">
+                <div className="grid grid-cols-2 sm:flex sm:flex-col gap-1 sm:gap-0.5">
                   {categories.map(({ label, count }) => (
                     <button
                       key={label}
                       onClick={() => setCategory(label)}
-                      className={`flex items-center gap-2.5 px-2 py-[5px] rounded-lg border text-left transition-all ${
+                      className={`flex items-center gap-2 sm:gap-2.5 px-2 py-[6px] sm:py-[5px] rounded-lg border text-left transition-all ${
                         category === label
                           ? "bg-orange-500/10 border-orange-500/30"
                           : "border-transparent hover:bg-white/5"
@@ -144,7 +112,7 @@ const SearchFilterBar = ({
                         }`}
                       />
                       <span
-                        className={`text-[13px] transition-colors ${
+                        className={`text-[12.5px] sm:text-[13px] transition-colors truncate ${
                           category === label
                             ? "text-orange-400 font-medium"
                             : "text-white/50"
@@ -152,7 +120,7 @@ const SearchFilterBar = ({
                       >
                         {label}
                       </span>
-                      <span className="ml-auto text-[11px] text-white/25 bg-white/5 px-2 py-0.5 rounded-full">
+                      <span className="ml-auto text-[10px] sm:text-[11px] text-white/25 bg-white/5 px-1.5 sm:px-2 py-0.5 rounded-full shrink-0">
                         {count}
                       </span>
                     </button>
@@ -165,12 +133,12 @@ const SearchFilterBar = ({
                 <p className="text-[10px] font-bold tracking-[1.3px] uppercase text-blue-400/50 mb-3">
                   Year
                 </p>
-                <div className="flex flex-col gap-0.5">
+                <div className="grid grid-cols-2 sm:flex sm:flex-col gap-1 sm:gap-0.5">
                   {years.map(({ label, count }) => (
                     <button
                       key={label}
                       onClick={() => setYear(label)}
-                      className={`flex items-center gap-2.5 px-2 py-[5px] rounded-lg border text-left transition-all ${
+                      className={`flex items-center gap-2 sm:gap-2.5 px-2 py-[6px] sm:py-[5px] rounded-lg border text-left transition-all ${
                         year === label
                           ? "bg-orange-500/10 border-orange-500/30"
                           : "border-transparent hover:bg-white/5"
@@ -182,7 +150,7 @@ const SearchFilterBar = ({
                         }`}
                       />
                       <span
-                        className={`text-[13px] transition-colors ${
+                        className={`text-[12.5px] sm:text-[13px] transition-colors truncate ${
                           year === label
                             ? "text-orange-400 font-medium"
                             : "text-white/50"
@@ -190,45 +158,8 @@ const SearchFilterBar = ({
                       >
                         {label}
                       </span>
-                      <span className="ml-auto text-[11px] text-white/25 bg-white/5 px-2 py-0.5 rounded-full">
+                      <span className="ml-auto text-[10px] sm:text-[11px] text-white/25 bg-white/5 px-1.5 sm:px-2 py-0.5 rounded-full shrink-0">
                         {count}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Difficulty */}
-              <div className="p-4 sm:p-5">
-                <p className="text-[10px] font-bold tracking-[1.3px] uppercase text-blue-400/50 mb-3">
-                  Difficulty
-                </p>
-                <div className="flex flex-col gap-2.5 pt-1">
-                  {difficulties.map(({ label, pct, color, textColor }) => (
-                    <button
-                      key={label}
-                      onClick={() => setDifficulty(label)}
-                      className={`flex items-center gap-2.5 rounded-lg px-2 py-1 border transition-all ${
-                        difficulty === label
-                          ? "bg-orange-500/10 border-orange-500/30"
-                          : "border-transparent hover:bg-white/5"
-                      }`}
-                    >
-                      <span
-                        className={`text-[12.5px] w-14 shrink-0 text-left font-medium ${
-                          difficulty === label ? "text-orange-400" : textColor
-                        }`}
-                      >
-                        {label}
-                      </span>
-                      <div className="flex-1 h-1 rounded-full bg-white/10 overflow-hidden">
-                        <div
-                          className={`h-full rounded-full ${color}`}
-                          style={{ width: `${pct}%` }}
-                        />
-                      </div>
-                      <span className="text-[11px] text-white/25 w-7 text-right">
-                        {pct}%
                       </span>
                     </button>
                   ))}
@@ -237,8 +168,8 @@ const SearchFilterBar = ({
             </div>
 
             {/* Bottom row */}
-            <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-t border-blue-900/30">
-              <p className="text-[12.5px] text-white/30">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 px-4 sm:px-5 py-3.5 border-t border-blue-900/30">
+              <p className="text-[12px] sm:text-[12.5px] text-white/30 text-center sm:text-left">
                 Showing <span className="text-white/60 font-medium">86</span>{" "}
                 questions matching your filters
               </p>
@@ -247,10 +178,9 @@ const SearchFilterBar = ({
                   text="Clear all"
                   onClick={() => {
                     setCategory("All");
-                    setDifficulty("All");
                     setYear("All");
                   }}
-                  className="bg-white/5 hover:bg-white/10 border border-white/10 text-white/40 hover:text-white/70 text-sm font-medium px-4 py-2 rounded-lg transition-all"
+                  className="flex-1 sm:flex-none bg-white/5 hover:bg-white/10 border border-white/10 text-white/40 hover:text-white/70 text-xs sm:text-sm font-medium px-4 py-2 rounded-lg transition-all"
                 />
                 <Button
                   text="Apply"
@@ -258,7 +188,7 @@ const SearchFilterBar = ({
                     onApply();
                     setFiltersOpen(false);
                   }}
-                  className="bg-orange-500 hover:bg-orange-600 active:scale-95 text-white text-sm font-medium px-5 py-2 rounded-lg transition-all"
+                  className="flex-1 sm:flex-none bg-orange-500 hover:bg-orange-600 active:scale-95 text-white text-xs sm:text-sm font-medium px-5 py-2 rounded-lg transition-all"
                 />
               </div>
             </div>

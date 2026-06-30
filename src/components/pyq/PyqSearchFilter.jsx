@@ -6,37 +6,52 @@ const PyqSearchFilter = ({ setPyqData }) => {
   const [category, setCategory] = useState("All");
   const [difficulty, setDifficulty] = useState("All");
   const [year, setYear] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  //Apply filter
+  // Apply filter
   const handleApplyFilter = async () => {
-    const res = await axiosInstance.get(
-      `/pdf/pdfs?exam=${category}&year=${year}`,
-    );
-    setPyqData(res.data.data);
-    console.log(res.data);
+    try {
+      setLoading(true);
+      const res = await axiosInstance.get("/pdf/pdfs", {
+        params: { exam: category, year },
+      });
+      setPyqData(res.data.data);
+    } catch (error) {
+      console.error("Failed to fetch filtered PYQs:", error);
+      setPyqData([]);
+    } finally {
+      setLoading(false);
+    }
   };
-  // Default filter
+
+  // Default data on mount
   useEffect(() => {
     const fetchDefaultData = async () => {
-      const res = await axiosInstance.get(`/pdf/pdfs`);
-      setPyqData(res.data.data);
+      try {
+        setLoading(true);
+        const res = await axiosInstance.get("/pdf/pdfs");
+        setPyqData(res.data.data);
+      } catch (error) {
+        console.error("Failed to fetch default PYQs:", error);
+        setPyqData([]);
+      } finally {
+        setLoading(false);
+      }
     };
     fetchDefaultData();
   }, []);
+
   return (
-    <>
-      <div className="">
-        <SearchFilterBar
-          category={category}
-          setCategory={setCategory}
-          difficulty={difficulty}
-          setDifficulty={setDifficulty}
-          year={year}
-          setYear={setYear}
-          onApply={handleApplyFilter}
-        />
-      </div>
-    </>
+    <SearchFilterBar
+      category={category}
+      setCategory={setCategory}
+      difficulty={difficulty}
+      setDifficulty={setDifficulty}
+      year={year}
+      setYear={setYear}
+      onApply={handleApplyFilter}
+      loading={loading}
+    />
   );
 };
 
