@@ -1,5 +1,5 @@
 import ContentCard from "../pyq/ContentCard";
-
+// showing the grid of pyq papers based on the filters applied in PyqSearchFilter.jsx
 const PyqGridContainer = ({ pyqData }) => {
   if (!pyqData || pyqData.length === 0) {
     return (

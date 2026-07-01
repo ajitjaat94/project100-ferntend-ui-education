@@ -6,32 +6,45 @@ import examBgImage from "../assets/exam/exam-bg-imge.webp";
 import axiosInstance from "../services/axiosInstance";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+//----------------------------------------------------------------------------
+// ExamPrep page for managing exam preparation and practice sessions
 
 const ExamPrep = () => {
   const [question, setQuestion] = useState([]);
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
+  // Filter apply hone pe fetch
   const handleApplyFilter = async (exam, difficulty, subject) => {
     await fetchCards(exam, difficulty, subject);
   };
 
-  const fetchCards = async (exam, difficulty, subject) => {
+  // Cards fetch karna
+  const fetchCards = async (
+    exam = "All",
+    difficulty = "All",
+    subject = "All",
+  ) => {
     try {
-      const res = await axiosInstance.get(
-        `/question/card?category=${exam}&difficulty=${difficulty}&subject=${subject}`,
-      );
+      setLoading(true);
+      const res = await axiosInstance.get("/question/card", {
+        params: { category: exam, difficulty, subject },
+      });
       setQuestion(res.data.cards);
-      // console.log("Card", res.data);
     } catch (error) {
-      console.log("error", error);
+      console.error("Cards fetch error:", error);
+      setQuestion([]);
+    } finally {
+      setLoading(false);
     }
   };
 
+  // Default data on mount
   useEffect(() => {
-    fetchCards("All", "All", "All");
+    fetchCards();
   }, []);
 
-  // Session api
+  // Practice session start karna
   const startPractice = async (item) => {
     try {
       const token = localStorage.getItem("accessToken");
@@ -43,9 +56,7 @@ const ExamPrep = () => {
           exam: item.subject,
         },
         {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
+          headers: { Authorization: `Bearer ${token}` },
         },
       );
       navigate(`/practice/${res.data.message.sessionId}`, {
@@ -55,50 +66,46 @@ const ExamPrep = () => {
           total: item.totalQuestions,
         },
       });
-      //console.log(res.data.message.sessionId);
-      //console.log(res.data);
     } catch (error) {
-      console.log(error);
-      if (
-        error.response?.status === 401 ||
-        error.response?.status === 403 ||
-        error.response?.status === 500
-      ) {
+      console.error("Practice start error:", error);
+      // 401/403/500 pe login pe redirect
+      if ([401, 403, 500].includes(error.response?.status)) {
         localStorage.removeItem("accessToken");
         navigate("/login");
-        return;
       }
     }
   };
 
   return (
-    <div className="">
-      <div className=" z-10">
-        {/* Hero section */}
-        <PageHero
-          title="Question Pratice Quize Pratice "
-          subtitle="Access and Practice PYQ papers of all major exams to boost your preparation and score better."
-          image={examHeroImage}
-        />
-      </div>
-      {/* main section */}
-      <div className="relative min-h-screen">
-        {/*Desktop Background */}
+    <div>
+      {/* Hero section */}
+      <PageHero
+        title="Question Practice Quiz"
+        subtitle="Access and Practice PYQ papers of all major exams to boost your preparation and score better."
+        image={examHeroImage}
+      />
+
+      {/* Main section */}
+      <div className="relative">
+        {/* Background */}
         <div
-          className="absolute inset-0 bg-cover bg-center "
+          className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: `url(${examBgImage})` }}
         ></div>
-        {/*Overlay  */}
-        {/* <div className="absolute inset-0 bg-black/10 bg-opacity-50/10"></div> */}
 
-        <div className="relative z-10">
-          {/* Filter and search section */}
-          <ExamSearchFilter onApply={handleApplyFilter} />
-          {/* Pyq Gried Section */}
-          <ExamGridContainer
-            question={question}
-            startPractice={startPractice}
-          />
+        {/* Content */}
+        <div className="relative z-10 px-4 sm:px-6 md:px-8 lg:px-12 py-6 sm:py-8 md:py-10">
+          {/* Filter section */}
+          <ExamSearchFilter onApply={handleApplyFilter} loading={loading} />
+
+          {/* Cards grid */}
+          <div className="mt-6 sm:mt-8 max-h-[70vh] sm:max-h-[75vh] overflow-y-auto pr-1 sm:pr-2">
+            <ExamGridContainer
+              question={question}
+              startPractice={startPractice}
+              loading={loading}
+            />
+          </div>
         </div>
       </div>
     </div>

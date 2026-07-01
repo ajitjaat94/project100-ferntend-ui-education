@@ -1,7 +1,8 @@
 import axiosInstance from "../../services/axiosInstance";
 import SearchFilterBar from "./SearchFilterBar";
 import { useState, useEffect } from "react";
-
+//------------------------------------------------------------------------
+// Component to handle the search and filter functionality for PYQ papers
 const PyqSearchFilter = ({ setPyqData }) => {
   const [category, setCategory] = useState("All");
   const [difficulty, setDifficulty] = useState("All");

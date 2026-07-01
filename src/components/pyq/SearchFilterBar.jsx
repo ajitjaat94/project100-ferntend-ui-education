@@ -77,11 +77,8 @@ const SearchFilterBar = ({ category, setCategory, year, setYear, onApply }) => {
             icon={filtersOpen ? CloseIcon : HamburgerIcon}
             active={filtersOpen}
             badge={activeCount}
-            className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 h-12 sm:h-13 border-l border-blue-900/30 text-xs sm:text-sm font-medium transition-colors shrink-0 ${
-              filtersOpen
-                ? "text-orange-400 bg-orange-500/10"
-                : "text-white/40 hover:text-white/70"
-            }`}
+            className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 h-12 sm:h-13 border-l border-blue-900/30 text-xs sm:text-sm font-medium transition-colors shrink-0 
+            `}
           />
         </div>
 

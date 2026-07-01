@@ -1,26 +1,23 @@
 import ExamSearchFilterBar from "./ExamSearchFilterBar";
-
 import { useState } from "react";
+// ExamSearchFilter component for managing exam, subject, and difficulty state
 
-const ExamSearchFilter = ({onApply}) => {
-  const [exam, setExam] = useState("");
-  const [subject, setSubject] = useState("");
-  const [difficulty, setDifficulty] = useState("");
-  
+const ExamSearchFilter = ({ onApply, loading }) => {
+  const [exam, setExam] = useState("All");
+  const [subject, setSubject] = useState("All");
+  const [difficulty, setDifficulty] = useState("All");
+
   return (
-    <>
-      <div className=" ">
-        <ExamSearchFilterBar
-          exam={exam}
-          setExam={setExam}
-          subject={subject}
-          setSubject={setSubject}
-          difficulty={difficulty}
-          setDifficulty={setDifficulty}
-          onApply={onApply}
-        />
-      </div>
-    </>
+    <ExamSearchFilterBar
+      exam={exam}
+      setExam={setExam}
+      subject={subject}
+      setSubject={setSubject}
+      difficulty={difficulty}
+      setDifficulty={setDifficulty}
+      onApply={() => onApply(exam, difficulty, subject)}
+      loading={loading}
+    />
   );
 };
 
