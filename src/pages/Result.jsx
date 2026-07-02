@@ -1,6 +1,7 @@
 import ResultLayout from "../components/result/ResultLayout";
 import { useLocation } from "react-router-dom";
-
+//----------------------------------------------------------------------
+// Result component to display the result of a quiz or test
 const Result = () => {
   const location = useLocation();
   //console.log("location", location);
