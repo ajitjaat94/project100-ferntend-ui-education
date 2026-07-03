@@ -1,24 +1,25 @@
 import ResultLayout from "../components/result/ResultLayout";
-import { useLocation } from "react-router-dom";
-//----------------------------------------------------------------------
-// Result component to display the result of a quiz or test
+import { useLocation, useNavigate } from "react-router-dom";
+
 const Result = () => {
   const location = useLocation();
-  //console.log("location", location);
-  //console.log("location state", location.state);
-  const result = location.state.result;
-  const { title, subject, total } = location.state || {};
-  //console.log("tilte", title, subject, total);
-  //console.log("Result Page", result);
+  const navigate = useNavigate();
+
+  // Agar state nahi hai to home pe redirect
+  if (!location.state) {
+    navigate("/");
+    return null;
+  };
+
+  const { result, title, subject, total } = location.state;
+
   return (
-    <>
-      <ResultLayout
-        result={result}
-        title={title}
-        subject={subject}
-        total={total}
-      />
-    </>
+    <ResultLayout
+      result={result}
+      title={title}
+      subject={subject}
+      total={total}
+    />
   );
 };
 
