@@ -7,6 +7,7 @@ import ExamPrep from "../pages/ExamPrep";
 import PracticePage from "../pages/PracticePage";
 import Result from "../pages/Result";
 import NewsPage from "../pages/NewsPage";
+import Profile from "../pages/Profile";
 
 const AppRoutes = () => {
   return (
@@ -19,6 +20,7 @@ const AppRoutes = () => {
       <Route path="/practice/:sessionId" element={<PracticePage />} />
       <Route path="/result" element={<Result />} />
       <Route path="/news" element={<NewsPage />} />
+      <Route path="/profile" element={<Profile />} />
     </Routes>
   );
 };
