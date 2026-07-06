@@ -15,7 +15,7 @@ const PracticeHeader = ({ title, subtitle, total }) => {
   const isWarning = seconds < 300;
 
   return (
-    <section className="w-full border-b border-white/10 top-0 z-50 bg-white/5 backdrop-blur-md shrink-0">
+    <section className="w-full border-b border-white/10 top-0 z-30 bg-white/5 backdrop-blur-md shrink-0">
       <div className="flex items-center justify-between px-4 sm:px-6 h-[56px] min-h-[56px] w-full">
         {/* Title */}
         <div className="flex flex-col min-w-0 shrink-0">

@@ -28,7 +28,7 @@ const PracticeLayout = ({
     <div className="min-h-screen p-3 sm:p-5 lg:p-10 flex items-center justify-center">
       {/*Desktop Background */}
       <div
-        className="fixed inset-0 w-full h-full bg-cover bg-center bg-no-repeat -z-10"
+        className="fixed inset-0 w-full h-full bg-cover bg-center bg-no-repeat z-10"
         style={{ backgroundImage: `url(${bgImage})` }}
       ></div>
 
