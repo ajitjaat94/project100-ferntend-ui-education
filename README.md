@@ -1,10 +1,10 @@
-# Project100 Education · Frontend
+# Education Platform · Frontend
 
 A React application for exam preparation. Students can browse exams and previous-year papers, work through a practice session, and review their results.
 
 ![React](https://img.shields.io/badge/React-19-087EA4?style=flat-square&logo=react&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-0891B2?style=flat-square&logo=tailwindcss&logoColor=white)
 
-**Companion service:** [Project100 Education Backend](https://github.com/ajitjaat94/Project100-backend-education-software) (GitHub access required).
+**Companion service:** [Education Platform Backend](https://github.com/ajitjaat94/Project100-backend-education-software) (GitHub access required).
 
 ## Student workflow
 
