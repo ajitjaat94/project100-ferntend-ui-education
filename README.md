@@ -1,118 +1,48 @@
-# Educatio Frontend UI
+# Project100 Education · Frontend
 
-A modern React + Vite frontend for an education and exam preparation platform. This project includes authentication, exam browsing, practice sessions, previous year questions, user profiles, and result visualization.
+A React application for exam preparation. Students can browse exams and previous-year papers, work through a practice session, and review their results.
 
-## ♾️Features
+![React](https://img.shields.io/badge/React-19-087EA4?style=flat-square&logo=react&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-0891B2?style=flat-square&logo=tailwindcss&logoColor=white)
 
-- User authentication: login and signup flows
-- Exam preparation and search filters
-- Practice session support with session-specific pages
-- Previous Year Question (PYQ) paper browsing
-- Result dashboard with statistics and summaries
-- Profile page for user details and account management
-- News page for announcements and updates
-- Axios instance with token refresh support
+**Companion service:** [Project100 Education Backend](https://github.com/ajitjaat94/Project100-backend-education-software) (GitHub access required).
 
-## 🧱 Technology Stack
+## Student workflow
 
-- React 19
-- Vite 8
-- Tailwind CSS 4
-- React Router DOM 7
-- Axios
-- ESLint
-- TypeScript type support
+1. Sign in or create an account.
+2. Browse exam preparation material or previous-year question papers.
+3. Open a practice session, answer the questions, and review the result.
 
-## 📁 Project Structure
+## Local development
 
-- `src/`
-  - `components/` — shared UI components and section-specific components
-  - `context/` — authentication context provider
-  - `hooks/` — custom React hooks like practice session state
-  - `layouts/` — layout wrappers such as `MainLayout`
-  - `pages/` — route pages for home, login, signup, exams, profile, result, news
-  - `routes/` — application routing configuration
-  - `services/` — Axios API client configuration
-  - `styles/` — custom styles such as scrollbar utilities
-
-## 🌐 App Routes
-
-The application routes are defined in `src/routes/AppRoutes.jsx`:
-
-- `/` — Home
-- `/login` — Login
-- `/signup` — Signup
-- `/pyq` — PYQ Papers
-- `/exams` — Exam Preparation
-- `/practice/:sessionId` — Practice Session
-- `/result` — Result Dashboard
-- `/news` — News Page
-- `/profile` — User Profile
-
-## ⚙️ Setup
-
-1. Install dependencies
+Use a current Node.js version supported by Vite and ESLint (Node.js 22.13+ within the 22.x line or Node.js 24) and npm.
 
 ```bash
 npm install
-```
-
-2. Start the development server
-
-```bash
 npm run dev
 ```
 
-3. Build for production
+Open the URL printed by Vite. The backend supplies authentication and data; this repo is the frontend only.
 
-```bash
-npm run build
-```
+### API configuration
 
-4. Preview the production build
+The Axios client lives in `src/services/axiosInstance.js`. To develop against a local or staging backend, check its `baseURL` and set it to that instance’s `/api/v1` URL in your local checkout. Use the hostname and port your backend actually prints. See the backend README for its setup. Do not put secrets into frontend source or browser configuration.
 
-```bash
-npm run preview
-```
+## Main routes
 
-5. Lint source files
+| Area | Routes |
+| --- | --- |
+| Sign-in and account | `/login`, `/signup`, `/profile` |
+| Browse material | `/exams`, `/pyq` |
+| Practice and results | `/practice/:sessionId`, `/result` |
+
+Route definitions live in `src/routes/AppRoutes.jsx`. The UI uses React Router and Tailwind CSS; API requests go through the Axios client.
+
+## Checks
 
 ```bash
 npm run lint
+npm run build
+npm run preview
 ```
 
-## 🔧 API Configuration
-
-The frontend uses `src/services/axiosInstance.js` with a default API base URL configured for the backend:
-
-```js
-baseURL: "https://project100-backend-education-software.onrender.com/api/v1"
-```
-
-If you need to point to a different backend, update the `baseURL` in that file.
-
-### Authentication behavior
-
-- `accessToken` is read from `localStorage`
-- Requests include `Authorization: Bearer <token>` when available
-- If a `401 Unauthorized` response is received, the app attempts a refresh request
-- If refresh fails, the app clears stored tokens and redirects to `/login`
-
-## 🧪 Notes
-
-- The app is currently configured as a private Vite project.
-- TypeScript type definitions are included for React and React DOM.
-- The frontend can be extended with environment variables and dynamic API endpoints if needed.
-
-## 🤝 Contributing
-
-Contributions are welcome. To contribute:
-
-1. Fork the repository or create a branch
-2. Make your changes
-3. Run `npm run lint` and test locally
-4. Create a pull request with a clear description
-
-## 📄 License
-
-This project is available under the MIT License.
+When reporting an issue, include the steps, what you expected, and what happened. Use sample data; leave out credentials and student information.
